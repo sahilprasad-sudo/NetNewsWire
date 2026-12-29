@@ -703,10 +703,9 @@ private extension WebViewController {
 			view.bottomAnchor.constraint(equalTo: webView.bottomAnchor)
 		])
 
-		// UISplitViewController reports the wrong size to WKWebView which can cause horizontal
-		// rubberbanding on the iPad.  This interferes with our UIPageViewController preventing
-		// us from easily swiping between WKWebViews.  This hack fixes that.
-		webView.scrollView.contentInset = UIEdgeInsets(top: 0, left: -1, bottom: 0, right: 0)
+		// Prevent horizontal rubberbanding from interfering with article swiping,
+		// without shifting the page.
+		webView.scrollView.bouncesHorizontally = false
 
 		webView.scrollView.setZoomScale(1.0, animated: false)
 
